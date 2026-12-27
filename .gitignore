@@ -10,5 +10,4 @@ android/build/
 android/assets/www/
 *.jks
 *.keystore
-releases/*.apk
 
