@@ -7,6 +7,7 @@ import {
   Leaf,
   Moon,
   Search,
+  Sparkles,
   Stethoscope,
   Sun,
   X,
@@ -27,6 +28,7 @@ interface SidebarProps {
 
 const NAV_ITEMS: { id: NavSection; label: string; icon: typeof Home; group: 'main' | 'domains' | 'tools'; accent?: 'yhct' | 'yhhd'; badgeKey?: 'docs' | 'bookmarks' }[] = [
   { id: 'home', label: 'Trang chủ', icon: Home, group: 'main' },
+  { id: 'teacher', label: 'Thầy Minh Y (AI)', icon: Sparkles, group: 'main' },
   { id: 'library', label: 'Thư viện tài liệu', icon: BookOpen, group: 'main', badgeKey: 'docs' },
   { id: 'yhct', label: 'Y học cổ truyền', icon: Leaf, group: 'domains', accent: 'yhct' },
   { id: 'yhhd', label: 'Y học hiện đại', icon: Stethoscope, group: 'domains', accent: 'yhhd' },

@@ -2,12 +2,40 @@ export type DomainTrack = 'yhct' | 'yhhd' | 'integrative' | 'classic';
 
 export type NavSection =
   | 'home'
+  | 'teacher'
   | 'library'
   | 'yhct'
   | 'yhhd'
   | 'integrative'
   | 'diagrams'
   | 'practice';
+
+export type MedicalFocusArea =
+  | 'all'
+  | 'yhct'
+  | 'yhhd'
+  | 'integrative'
+  | 'herbs_formulas'
+  | 'acupoints'
+  | 'emergency';
+
+export interface TeacherDeepLink {
+  label: string;
+  section: NavSection;
+  docId?: string;
+  subTab?: string;
+  query?: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: number;
+  mode?: 'gemini' | 'local';
+  modelName?: string;
+  links?: TeacherDeepLink[];
+}
 
 export type DifficultyLevel = 'Cơ bản' | 'Trung cấp' | 'Lâm sàng';
 

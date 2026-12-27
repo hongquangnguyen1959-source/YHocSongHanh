@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Menu, Search } from 'lucide-react';
-import { NavSection, SrsProgress, StudyDocument } from './types';
+import { ChatMessage, NavSection, SrsProgress, StudyDocument } from './types';
 import { BUILTIN_DOCUMENTS } from './data/curriculumDocs';
 import { FLASHCARDS } from './data/studyBank';
 import { useLocalStorage } from './hooks/useLocalStorage';
@@ -13,6 +13,7 @@ import { YhhdClinicView } from './components/YhhdClinicView';
 import { IntegrativeView } from './components/IntegrativeView';
 import { DiagramsView } from './components/DiagramsView';
 import { PracticeView } from './components/PracticeView';
+import { MedicalTeacherView } from './components/MedicalTeacherView';
 
 export default function App() {
   const [section, setSection] = useState<NavSection>('home');
@@ -25,6 +26,14 @@ export default function App() {
   const [notes, setNotes] = useLocalStorage<Record<string, string>>('yhsh_notes', {});
   const [srs, setSrs] = useLocalStorage<SrsProgress>('yhsh_srs', {});
   const [bestQuizScore, setBestQuizScore] = useLocalStorage<number | null>('yhsh_best_quiz', null);
+  const [chatMessages, setChatMessages] = useLocalStorage<ChatMessage[]>('yhsh_teacher_chat', []);
+  const [geminiKey, setGeminiKey] = useState<string>(() => {
+    try {
+      return window.localStorage.getItem('yhsh_gemini_api_key') || '';
+    } catch {
+      return '';
+    }
+  });
 
   // Navigation deep-link payload
   const [targetDocId, setTargetDocId] = useState<string | null>(null);
@@ -185,6 +194,17 @@ export default function App() {
               onNavigate={handleNavigate}
               masteredCards={masteredCards}
               bestQuizScore={bestQuizScore}
+            />
+          )}
+
+          {section === 'teacher' && (
+            <MedicalTeacherView
+              documents={allDocuments}
+              messages={chatMessages}
+              onMessagesChange={setChatMessages}
+              apiKey={geminiKey}
+              onApiKeyChange={setGeminiKey}
+              onNavigate={handleNavigate}
             />
           )}
 

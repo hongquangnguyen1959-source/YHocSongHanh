@@ -4,6 +4,10 @@
 
 ## Kho học liệu tích hợp sẵn
 
+- **Thầy Minh Y — AI Giảng Sư Đông – Tây Y** (thiết kế theo mô hình mentor của *PhatphapKhaitam*):
+  - Mặc định chạy **Chế độ AI Nội Tại (100% offline, miễn phí, không cần API Key)** truy xuất trực tiếp toàn bộ thư viện YHCT, YHHĐ, Nam dược, bài thuốc, huyệt đạo, tương tác thuốc & phác đồ Bộ Y tế.
+  - Tùy chọn gắn **Google Gemini API Key** riêng (chỉ lưu cục bộ trong `localStorage`) để giảng giải chuyên sâu mọi tình huống lâm sàng.
+  - **Phòng Giảng Trực Tiếp (Voice Sanctuary)**: chân dung thở nhịp nhàng, vòng sóng âm, hỏi bằng micro tiếng Việt (`vi-VN`), đọc thành tiếng TTS (cầu nối gốc **Android TextToSpeech** trên APK!).
 - **Thư viện 14 chuyên khảo đầy đủ**:
   - *YHCT & Kinh điển (7 bài)*: Âm Dương & Ngũ Hành, Tạng Tượng – Khí Huyết – Nguyên nhân gây bệnh, Tứ chẩn & Bát cương, Dược lý cổ truyền & kỹ thuật sắc thuốc, Tinh hoa Tuệ Tĩnh & Hải Thượng Lãn Ông (*Nam Dược Thần Hiệu*, *Y huấn cách ngôn*, *Y dương/âm án*), Lục kinh (*Thương hàn*) & Vệ–Khí–Dinh–Huyết (*Ôn bệnh*), Kinh lạc & An toàn châm cứu.
   - *YHHĐ & Tích hợp (7 bài)*: Sinh lý nền tảng (*Guyton & Hall*), Tiếp cận lâm sàng OPQRST/SOAP/Sinh hiệu (*Bates*), Đọc Xét nghiệm – ECG – X-quang ngực ABCDE, Dược lý ADME & an toàn kê đơn (*Goodman & Gilman*), Cấp cứu ABCDE – CPR & 8 dấu hiệu cờ đỏ, Y học thực chứng (EBM), Nguyên lý kết hợp Đông – Tây y an toàn.

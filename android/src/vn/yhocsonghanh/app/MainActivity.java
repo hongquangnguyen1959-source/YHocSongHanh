@@ -13,9 +13,10 @@ import android.os.Bundle;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
-import android.view.View;
+import android.speech.tts.TextToSpeech;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -29,19 +30,26 @@ import android.widget.Toast;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
-public class MainActivity extends Activity {
+public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
     private static final String APP_ORIGIN = "https://appassets.androidplatform.net";
     private static final int FILE_CHOOSER_REQUEST = 1001;
+    private static final int MIC_PERMISSION_REQUEST = 1002;
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
+    private PermissionRequest pendingPermissionRequest;
+    private TextToSpeech tts;
+    private boolean ttsReady = false;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        tts = new TextToSpeech(this, this);
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#1F5C4B"));
@@ -84,6 +92,7 @@ public class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(false);
 
         webView.addJavascriptInterface(new PrintBridge(), "AndroidPrint");
+        webView.addJavascriptInterface(new TtsBridge(), "AndroidTTS");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -103,7 +112,6 @@ public class MainActivity extends Activity {
                         headers.put("Cache-Control", "no-cache");
                         return new WebResourceResponse(mime, "UTF-8", 200, "OK", headers, is);
                     } catch (IOException ignored) {
-                        // SPA fallback to index.html for routes without extension
                         if (!path.contains(".")) {
                             try {
                                 InputStream is = getAssets().open("www/index.html");
@@ -135,7 +143,6 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                // Hook window.print() to Android native PrintManager
                 view.evaluateJavascript(
                         "window.print = function(){ if(window.AndroidPrint){ window.AndroidPrint.printPage(); } };",
                         null
@@ -144,6 +151,18 @@ public class MainActivity extends Activity {
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                runOnUiThread(() -> {
+                    if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                        request.grant(request.getResources());
+                    } else {
+                        pendingPermissionRequest = request;
+                        requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, MIC_PERMISSION_REQUEST);
+                    }
+                });
+            }
+
             @Override
             public boolean onShowFileChooser(
                     WebView view,
@@ -169,6 +188,36 @@ public class MainActivity extends Activity {
         });
 
         webView.loadUrl(APP_ORIGIN + "/index.html");
+    }
+
+    @Override
+    public void onInit(int status) {
+        if (status == TextToSpeech.SUCCESS && tts != null) {
+            int res = tts.setLanguage(new Locale("vi", "VN"));
+            tts.setSpeechRate(0.95f);
+            tts.setPitch(1.0f);
+            ttsReady = res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED;
+        }
+    }
+
+    private class TtsBridge {
+        @JavascriptInterface
+        public void speak(String text) {
+            runOnUiThread(() -> {
+                if (tts != null && ttsReady && text != null && !text.isEmpty()) {
+                    tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "yhsh_teacher");
+                } else {
+                    Toast.makeText(MainActivity.this, "Thiết bị chưa bật giọng Tiếng Việt (Google TTS).", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void stop() {
+            runOnUiThread(() -> {
+                if (tts != null) tts.stop();
+            });
+        }
     }
 
     private class PrintBridge {
@@ -219,6 +268,20 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        if (requestCode == MIC_PERMISSION_REQUEST && pendingPermissionRequest != null) {
+            if (grantResults.length > 0 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                pendingPermissionRequest.grant(pendingPermissionRequest.getResources());
+            } else {
+                pendingPermissionRequest.deny();
+            }
+            pendingPermissionRequest = null;
+            return;
+        }
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    }
+
+    @Override
     public void onBackPressed() {
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
@@ -229,6 +292,11 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (tts != null) {
+            tts.stop();
+            tts.shutdown();
+            tts = null;
+        }
         if (webView != null) {
             webView.destroy();
             webView = null;

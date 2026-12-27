@@ -6,6 +6,7 @@ import {
   Layers,
   Leaf,
   ShieldAlert,
+  Sparkles,
   Stethoscope,
 } from 'lucide-react';
 import { NavSection, StudyDocument } from '../types';
@@ -48,13 +49,22 @@ export function HomeView({ documents, onNavigate, masteredCards, bestQuizScore }
           </p>
           <div className="hero-actions">
             <button
-              id="btn-hero-library"
+              id="btn-hero-teacher"
               type="button"
               className="btn btn-primary"
+              onClick={() => onNavigate('teacher')}
+            >
+              <Sparkles size={17} />
+              Hỏi Thầy Minh Y (AI)
+            </button>
+            <button
+              id="btn-hero-library"
+              type="button"
+              className="btn btn-secondary"
               onClick={() => onNavigate('library')}
             >
               <BookOpen size={17} />
-              Mở Thư viện tài liệu ({documents.length} bài)
+              Thư viện tài liệu ({documents.length} bài)
             </button>
             <button
               id="btn-hero-practice"
@@ -63,7 +73,7 @@ export function HomeView({ documents, onNavigate, masteredCards, bestQuizScore }
               onClick={() => onNavigate('practice')}
             >
               <GraduationCap size={17} />
-              Luyện ca lâm sàng &amp; Flashcards
+              Ca lâm sàng
             </button>
           </div>
         </div>
@@ -93,6 +103,34 @@ export function HomeView({ documents, onNavigate, masteredCards, bestQuizScore }
             Thẻ đã ôn{bestQuizScore !== null ? ` · Cao nhất ${bestQuizScore}/${QUIZ_QUESTIONS.length}` : ''}
           </span>
         </div>
+      </section>
+
+      {/* Featured AI Teacher Strip */}
+      <section className="home-teacher-strip" aria-label="AI Giảng sư Thầy Minh Y">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, flex: 1, minWidth: 240 }}>
+          <img
+            src="/thay-minh-y.jpg"
+            alt="Thầy Minh Y"
+            className="teacher-avatar-sm"
+          />
+          <div>
+            <div className="chip-row" style={{ marginBottom: 3 }}>
+              <span className="tag tag-jade">Mới · Học theo mô hình Khai Tâm</span>
+              <span className="tag">Chat &amp; Giọng nói</span>
+            </div>
+            <h3 style={{ fontSize: '1.12rem' }}>Học trực tiếp cùng Thầy Minh Y (AI)</h3>
+            <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+              Đặt câu hỏi bằng chữ hoặc micro để được giảng giải sâu sắc từ chính kho tài liệu YHCT &amp; YHHĐ — hoạt động cả offline lẫn với Gemini API tùy chọn.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => onNavigate('teacher')}
+        >
+          Vào lớp học ngay <ArrowRight size={15} />
+        </button>
       </section>
 
       {/* Core Portals */}
