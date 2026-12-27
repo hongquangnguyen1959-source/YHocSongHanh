@@ -7,7 +7,7 @@ OUT="$AND/build"
 SDK="/opt/android-sdk"
 BT="$SDK/build-tools/35.0.0"
 PLATFORM="$SDK/platforms/android-35/android.jar"
-APK_OUT="$ROOT/releases/YHocSongHanh-v1.3.0.apk"
+APK_OUT="$ROOT/releases/YHocSongHanh-v1.3.1.apk"
 
 echo "==> 1. Building web bundle..."
 (cd "$ROOT" && npm run build)
