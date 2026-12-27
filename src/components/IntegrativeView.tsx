@@ -15,6 +15,7 @@ export function IntegrativeView({ initialTab, initialQuery }: IntegrativeViewPro
   const [q, setQ] = useState(initialQuery || '');
   const [severityFilter, setSeverityFilter] = useState<'all' | 'Cao' | 'Trung bình' | 'Thận trọng'>('all');
   const [tierFilter, setTierFilter] = useState('all');
+  const [onlyUserShelf, setOnlyUserShelf] = useState(false);
 
   useEffect(() => {
     if (initialTab && ['matrix', 'interactions', 'bibliography'].includes(initialTab)) {
@@ -41,15 +42,17 @@ export function IntegrativeView({ initialTab, initialQuery }: IntegrativeViewPro
   }, [q, severityFilter]);
 
   const bibTiers = useMemo(() => ['all', ...Array.from(new Set(CLASSIC_BIBLIOGRAPHY.map((b) => b.tier)))], []);
+  const userShelfCount = useMemo(() => CLASSIC_BIBLIOGRAPHY.filter((b) => b.inUserShelf).length, []);
 
   const filteredBib = useMemo(() => {
     const lq = q.trim().toLowerCase();
     return CLASSIC_BIBLIOGRAPHY.filter((b) => {
+      if (onlyUserShelf && !b.inUserShelf) return false;
       if (tierFilter !== 'all' && b.tier !== tierFilter) return false;
       if (!lq) return true;
-      return `${b.title} ${b.author} ${b.tier} ${b.highlights}`.toLowerCase().includes(lq);
+      return `${b.title} ${b.author} ${b.tier} ${b.highlights} ${b.fileNote || ''}`.toLowerCase().includes(lq);
     });
-  }, [q, tierFilter]);
+  }, [q, tierFilter, onlyUserShelf]);
 
   return (
     <div className="view-enter">
@@ -59,7 +62,7 @@ export function IntegrativeView({ initialTab, initialQuery }: IntegrativeViewPro
           <h1 className="page-title">Kết hợp Đông – Tây Y &amp; Y thư Kinh điển</h1>
           <p className="page-desc">
             Đối chiếu song chẩn 10 bệnh lý phổ biến tại Việt Nam, bộ kiểm tra tương tác giữa dược liệu YHCT và thuốc Tây y,
-            cùng danh mục 16 y thư – giáo trình nền tảng cần có trên kệ sách.
+            cùng danh mục {CLASSIC_BIBLIOGRAPHY.length} y thư – giáo trình nền tảng ({userShelfCount} đầu sách từ thư mục <em>Y Học</em> của bạn).
           </p>
         </div>
       </div>
@@ -204,7 +207,7 @@ export function IntegrativeView({ initialTab, initialQuery }: IntegrativeViewPro
                 className="text-input"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Tìm tên sách, tác giả (Tuệ Tĩnh, Lãn Ông, Trương Trọng Cảnh, Guyton, Harrison...)"
+                placeholder="Tìm tên sách, tác giả (Nguyễn Thiên Quyến, Lê Quý Ngưu, Hoàng Duy Tân, Vương Văn Viễn...)"
               />
             </div>
             <select className="select-input" value={tierFilter} onChange={(e) => setTierFilter(e.target.value)}>
@@ -214,6 +217,13 @@ export function IntegrativeView({ initialTab, initialQuery }: IntegrativeViewPro
                 </option>
               ))}
             </select>
+            <button
+              type="button"
+              className={`btn btn-sm ${onlyUserShelf ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => setOnlyUserShelf((v) => !v)}
+            >
+              Tủ sách Y Học của bạn ({userShelfCount})
+            </button>
           </div>
 
           <div className="grid-2">
@@ -224,14 +234,20 @@ export function IntegrativeView({ initialTab, initialQuery }: IntegrativeViewPro
                     {book.tier}
                   </span>
                   <span className="tag">{book.era}</span>
+                  {book.inUserShelf && <span className="tag tag-ok">Có trên máy bạn</span>}
                 </div>
                 <h3 style={{ fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: 7 }}>
-                  <BookMarked size={17} color="var(--jade)" />
-                  {book.title}
+                  <BookMarked size={17} color="var(--jade)" style={{ flexShrink: 0 }} />
+                  <span>{book.title}</span>
                 </h3>
                 <p style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}><strong>Tác giả / Đơn vị:</strong> {book.author}</p>
                 <p style={{ fontSize: '0.87rem', lineHeight: 1.56 }}>{book.highlights}</p>
-                <p style={{ fontSize: '0.82rem', color: 'var(--jade-ink)', marginTop: 'auto', paddingTop: 6 }}>
+                {book.fileNote && (
+                  <p className="mono" style={{ fontSize: '0.73rem', color: 'var(--ink-muted)', background: 'var(--bg-subtle)', padding: '5px 8px', borderRadius: 6 }}>
+                    Tệp: {book.fileNote}
+                  </p>
+                )}
+                <p style={{ fontSize: '0.82rem', color: 'var(--jade-ink)', marginTop: 'auto', paddingTop: 4 }}>
                   <strong>Gợi ý học:</strong> {book.studyTip}
                 </p>
               </article>

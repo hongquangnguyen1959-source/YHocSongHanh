@@ -185,7 +185,7 @@ export function HomeView({ documents, onNavigate, masteredCards, bestQuizScore }
           <h3>Đối chiếu &amp; An toàn Đông – Tây y</h3>
           <p>
             Ma trận song chẩn 10 bệnh lý thường gặp tại Việt Nam, bộ tra cứu tương tác Thảo dược × Thuốc Tây y
-            và danh mục 16 y thư – giáo trình kinh điển cần đọc.
+            và danh mục {CLASSIC_BIBLIOGRAPHY.length} y thư – giáo trình kinh điển (gồm tủ sách <em>Y Học</em> của bạn).
           </p>
           <span className="portal-meta">
             Xem Ma trận &amp; Tương tác <ArrowRight size={15} />

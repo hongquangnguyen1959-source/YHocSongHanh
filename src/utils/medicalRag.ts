@@ -304,14 +304,29 @@ export function retrieveMedicalPassages(
     });
   }
 
-  if (rawFold.includes('sach') || rawFold.includes('y thu') || rawFold.includes('giao trinh') || rawFold.includes('doc gi') || rawFold.includes('tai lieu hay')) {
+  // Individual Bibliography Books (including user's phone Y Học shelf)
+  for (const b of CLASSIC_BIBLIOGRAPHY) {
+    const sc = scoreMatch(`${b.title} ${b.author} ${b.tier} ${b.highlights} ${b.fileNote || ''}`, tokens, rawFold);
+    if (sc >= 4) {
+      hits.push({
+        score: sc + (rawFold.includes(foldVi(b.title.split('(')[0].trim())) ? 12 : 0),
+        title: `Sách: ${b.title}`,
+        source: `${b.author} (${b.era})`,
+        category: b.inUserShelf ? 'Tủ sách Y Học của bạn' : 'Thư mục kinh điển',
+        excerpt: `${b.highlights} Gợi ý học: ${b.studyTip}${b.fileNote ? ` [${b.fileNote}]` : ''}`,
+        link: { label: 'Mở Tủ sách Y Học', section: 'integrative', subTab: 'bibliography' },
+      });
+    }
+  }
+
+  if (rawFold.includes('sach') || rawFold.includes('y thu') || rawFold.includes('giao trinh') || rawFold.includes('doc gi') || rawFold.includes('tai lieu hay') || rawFold.includes('tu sach')) {
     hits.push({
       score: 11,
-      title: 'Danh mục 16 Y thư & Giáo trình Kinh điển',
+      title: `Danh mục ${CLASSIC_BIBLIOGRAPHY.length} Y thư & Giáo trình Kinh điển`,
       source: 'Tủ sách Y Học Song Hành',
       category: 'Thư mục kinh điển',
-      excerpt: CLASSIC_BIBLIOGRAPHY.slice(0, 8).map((b) => `${b.title} (${b.author})`).join(' · '),
-      link: { label: 'Xem 16 Y thư kinh điển', section: 'integrative', subTab: 'bibliography' },
+      excerpt: CLASSIC_BIBLIOGRAPHY.slice(0, 10).map((b) => `${b.title} (${b.author})`).join(' · '),
+      link: { label: `Xem ${CLASSIC_BIBLIOGRAPHY.length} Y thư kinh điển`, section: 'integrative', subTab: 'bibliography' },
     });
   }
 

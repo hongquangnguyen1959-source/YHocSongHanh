@@ -191,9 +191,19 @@ export interface ClassicBibliographyItem {
   author: string;
   era: string;
   track: DomainTrack;
-  tier: 'Kinh điển nền tảng' | 'Dược – Phương' | 'Châm cứu' | 'Nam dược Việt Nam' | 'Giáo trình ĐH & Bộ Y tế' | 'Quốc tế kinh điển';
+  tier:
+    | 'Kinh điển nền tảng'
+    | 'Dược – Phương'
+    | 'Châm cứu'
+    | 'Nam dược Việt Nam'
+    | 'Giáo trình ĐH & Bộ Y tế'
+    | 'Quốc tế kinh điển'
+    | 'Chẩn đoán & Lâm sàng'
+    | 'Chuyên khảo Đặc biệt';
   highlights: string;
   studyTip: string;
+  inUserShelf?: boolean;
+  fileNote?: string;
 }
 
 export interface FlashcardItem {
