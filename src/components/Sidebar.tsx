@@ -152,6 +152,8 @@ export function Sidebar({
           </button>
           <p className="sidebar-disclaimer">
             Tài liệu học tập &amp; tra cứu học thuật; không thay thế chẩn đoán hay kê đơn trực tiếp của bác sĩ.
+            <br />
+            <span style={{ opacity: 0.78, fontFamily: 'var(--font-mono)', fontSize: '0.68rem' }}>Phiên bản v1.4.0 · 3D &amp; Live AI</span>
           </p>
         </div>
       </aside>

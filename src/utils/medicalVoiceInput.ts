@@ -54,11 +54,14 @@ export function startMedicalVoiceInput(handlers: {
   onInterim?: (text: string) => void;
   onFinal?: (text: string) => void;
   onError?: (msg: string) => void;
+  onErrorCode?: (code: string, msg: string) => void;
   onEnd?: () => void;
 }): SpeechRecognitionLike | null {
   const Ctor = getCtor();
   if (!Ctor) {
-    handlers.onError?.('Trình duyệt hiện tại chưa hỗ trợ nhận giọng nói. Bạn có thể gõ câu hỏi trực tiếp cho Thầy Minh Y.');
+    const msg = 'Thiết bị này chưa hỗ trợ thu micro. Em có thể gõ câu hỏi trực tiếp bên dưới.';
+    handlers.onError?.(msg);
+    handlers.onErrorCode?.('unsupported', msg);
     return null;
   }
 
@@ -66,7 +69,9 @@ export function startMedicalVoiceInput(handlers: {
   try {
     rec = new Ctor();
   } catch {
-    handlers.onError?.('Không thể khởi động micro lúc này. Bạn hãy thử gõ câu hỏi nhé.');
+    const msg = 'Không thể khởi động micro lúc này. Em hãy thử gõ câu hỏi nhé.';
+    handlers.onError?.(msg);
+    handlers.onErrorCode?.('init-error', msg);
     return null;
   }
 
@@ -95,14 +100,19 @@ export function startMedicalVoiceInput(handlers: {
   };
 
   rec.onerror = (e) => {
+    if (e.error === 'aborted') return;
     const msgMap: Record<string, string> = {
-      'not-allowed': 'Chưa được cấp quyền micro. Vui lòng cho phép micro trong cài đặt trình duyệt/ứng dụng.',
-      'service-not-allowed': 'Chưa được cấp quyền micro. Vui lòng cho phép micro rồi thử lại.',
+      'not-allowed': 'Chưa được cấp quyền micro. Vui lòng cho phép micro trong cài đặt ứng dụng.',
+      'service-not-allowed': 'Chưa được cấp quyền micro. Vui lòng cho phép micro rồi mở lại.',
       'audio-capture': 'Không tìm thấy micro trên thiết bị.',
-      'no-speech': 'Thầy chưa nghe rõ câu hỏi. Bạn nhấn micro và nói gần hơn một chút nhé.',
-      network: 'Nhận giọng nói cần kết nối mạng. Bạn vẫn có thể gõ trực tiếp khi ngoại tuyến.',
+      'no-speech': 'Thầy chưa nghe rõ câu hỏi.',
+      network: 'Nhận giọng nói cần kết nối mạng.',
     };
-    handlers.onError?.(msgMap[e.error] || 'Không thể thu âm lúc này. Bạn hãy thử gõ câu hỏi.');
+    const msg = msgMap[e.error] || 'Không thể thu âm lúc này. Em vẫn có thể gõ bên dưới.';
+    handlers.onErrorCode?.(e.error, msg);
+    if (e.error !== 'no-speech') {
+      handlers.onError?.(msg);
+    }
   };
 
   rec.onend = () => {

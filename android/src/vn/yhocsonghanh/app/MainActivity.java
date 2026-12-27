@@ -86,10 +86,22 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
         settings.setTextZoom(100);
-        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
+
+        // Clear WebView asset/HTTP cache automatically on APK upgrade (never touches localStorage)
+        try {
+            int verCode = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+            android.content.SharedPreferences prefs = getSharedPreferences("yhsh_prefs", Context.MODE_PRIVATE);
+            if (prefs.getInt("last_ver_code", -1) != verCode) {
+                webView.clearCache(true);
+                prefs.edit().putInt("last_ver_code", verCode).apply();
+            }
+        } catch (Exception ignored) {
+            webView.clearCache(true);
+        }
 
         webView.addJavascriptInterface(new PrintBridge(), "AndroidPrint");
         webView.addJavascriptInterface(new TtsBridge(), "AndroidTTS");
