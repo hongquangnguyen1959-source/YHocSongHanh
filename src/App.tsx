@@ -14,6 +14,7 @@ import { IntegrativeView } from './components/IntegrativeView';
 import { DiagramsView } from './components/DiagramsView';
 import { PracticeView } from './components/PracticeView';
 import { MedicalTeacherView } from './components/MedicalTeacherView';
+import { Atlas3DView } from './components/Atlas3DView';
 
 export default function App() {
   const [section, setSection] = useState<NavSection>('home');
@@ -219,6 +220,10 @@ export default function App() {
               onAddCustomDoc={handleAddCustomDoc}
               onDeleteCustomDoc={handleDeleteCustomDoc}
             />
+          )}
+
+          {section === 'atlas3d' && (
+            <Atlas3DView initialTab={targetSubTab} initialQuery={targetQuery} />
           )}
 
           {section === 'yhct' && (

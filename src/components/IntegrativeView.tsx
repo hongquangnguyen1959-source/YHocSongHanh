@@ -1,9 +1,16 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import { AlertTriangle, BookMarked, Search, ShieldCheck } from 'lucide-react';
 import { CLASSIC_BIBLIOGRAPHY, INTEGRATIVE_BRIDGES } from '../data/integrativeMatrix';
 import { HERB_DRUG_INTERACTIONS } from '../data/yhhdPharmacology';
 
-type IntTab = 'matrix' | 'interactions' | 'bibliography';
+const LazyInteractionChecker = lazy(() =>
+  import('./ydaotoanthu/IntegrativeExtraTabs').then((m) => ({ default: m.InteractionCheckerPanel }))
+);
+const LazyBooksVault = lazy(() =>
+  import('./ydaotoanthu/IntegrativeExtraTabs').then((m) => ({ default: m.MedicalBooksVaultPanel }))
+);
+
+type IntTab = 'matrix' | 'interactions' | 'checker' | 'bibliography' | 'vault81';
 
 interface IntegrativeViewProps {
   initialTab?: string;
@@ -18,7 +25,7 @@ export function IntegrativeView({ initialTab, initialQuery }: IntegrativeViewPro
   const [onlyUserShelf, setOnlyUserShelf] = useState(false);
 
   useEffect(() => {
-    if (initialTab && ['matrix', 'interactions', 'bibliography'].includes(initialTab)) {
+    if (initialTab && ['matrix', 'interactions', 'checker', 'bibliography', 'vault81'].includes(initialTab)) {
       setTab(initialTab as IntTab);
     }
     if (initialQuery !== undefined) setQ(initialQuery);
@@ -70,8 +77,10 @@ export function IntegrativeView({ initialTab, initialQuery }: IntegrativeViewPro
       <div className="tabs-bar">
         {[
           { id: 'matrix', label: `Ma trận Đông – Tây (${INTEGRATIVE_BRIDGES.length})` },
-          { id: 'interactions', label: `Tương tác thuốc (${HERB_DRUG_INTERACTIONS.length})` },
-          { id: 'bibliography', label: `Danh mục Sách & Y thư (${CLASSIC_BIBLIOGRAPHY.length})` },
+          { id: 'checker', label: 'Kiểm tra tương tác trực tiếp' },
+          { id: 'interactions', label: `Bảng tương tác (${HERB_DRUG_INTERACTIONS.length})` },
+          { id: 'bibliography', label: `Tủ sách & Y thư (${CLASSIC_BIBLIOGRAPHY.length})` },
+          { id: 'vault81', label: 'Kho 81 Sách Y Đạo Toàn Thư' },
         ].map((t) => (
           <button
             key={t.id}
@@ -254,6 +263,17 @@ export function IntegrativeView({ initialTab, initialQuery }: IntegrativeViewPro
             ))}
           </div>
         </>
+      )}
+      {tab === 'checker' && (
+        <Suspense fallback={<div className="card" style={{ padding: 28, textAlign: 'center', color: 'var(--ink-muted)' }}>Đang khởi tạo bộ kiểm tra tương tác Đông – Tây y…</div>}>
+          <LazyInteractionChecker />
+        </Suspense>
+      )}
+
+      {tab === 'vault81' && (
+        <Suspense fallback={<div className="card" style={{ padding: 28, textAlign: 'center', color: 'var(--ink-muted)' }}>Đang nạp kho 81 sách y học…</div>}>
+          <LazyBooksVault />
+        </Suspense>
       )}
     </div>
   );

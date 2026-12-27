@@ -1,9 +1,16 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import { AlertTriangle, ChevronDown, ChevronUp, Search, ShieldAlert } from 'lucide-react';
 import { EMERGENCY_TT51, LAB_REFERENCES, YHHD_PATHOLOGY } from '../data/yhhdPathology';
 import { YHHD_DRUG_CLASSES } from '../data/yhhdPharmacology';
 
-type YhhdTab = 'pathology' | 'labs' | 'drugs' | 'emergency';
+const LazyWesternDiseases = lazy(() =>
+  import('./ydaotoanthu/YhhdExtraTabs').then((m) => ({ default: m.WesternDiseasesPanel }))
+);
+const LazyWesternDrugs = lazy(() =>
+  import('./ydaotoanthu/YhhdExtraTabs').then((m) => ({ default: m.WesternDrugsPanel }))
+);
+
+type YhhdTab = 'pathology' | 'guyton_diseases' | 'labs' | 'drugs' | 'drug_db' | 'emergency';
 
 interface YhhdClinicViewProps {
   initialTab?: string;
@@ -16,7 +23,7 @@ export function YhhdClinicView({ initialTab, initialQuery }: YhhdClinicViewProps
   const [openId, setOpenId] = useState<string | null>(YHHD_PATHOLOGY[0].id);
 
   useEffect(() => {
-    if (initialTab && ['pathology', 'labs', 'drugs', 'emergency'].includes(initialTab)) {
+    if (initialTab && ['pathology', 'guyton_diseases', 'labs', 'drugs', 'drug_db', 'emergency'].includes(initialTab)) {
       setTab(initialTab as YhhdTab);
     }
     if (initialQuery !== undefined) setQ(initialQuery);
@@ -61,9 +68,11 @@ export function YhhdClinicView({ initialTab, initialQuery }: YhhdClinicViewProps
 
       <div className="tabs-bar">
         {[
-          { id: 'pathology', label: `Bệnh học (${YHHD_PATHOLOGY.length})` },
+          { id: 'pathology', label: `Bệnh học BYT (${YHHD_PATHOLOGY.length})` },
+          { id: 'guyton_diseases', label: '24 Bệnh học Guyton & Dinh dưỡng' },
           { id: 'labs', label: `Xét nghiệm chuẩn (${LAB_REFERENCES.length})` },
-          { id: 'drugs', label: `Dược lý (${YHHD_DRUG_CLASSES.length})` },
+          { id: 'drugs', label: `Nhóm dược lý (${YHHD_DRUG_CLASSES.length})` },
+          { id: 'drug_db', label: '255 Thuốc Tây y' },
           { id: 'emergency', label: 'Cấp cứu & TT 51/2017' },
         ].map((t) => (
           <button
@@ -296,6 +305,17 @@ export function YhhdClinicView({ initialTab, initialQuery }: YhhdClinicViewProps
             </div>
           </div>
         </div>
+      )}
+      {tab === 'guyton_diseases' && (
+        <Suspense fallback={<div className="card" style={{ padding: 28, textAlign: 'center', color: 'var(--ink-muted)' }}>Đang nạp 24 bệnh học sinh lý Guyton &amp; dinh dưỡng…</div>}>
+          <LazyWesternDiseases initialQuery={q} />
+        </Suspense>
+      )}
+
+      {tab === 'drug_db' && (
+        <Suspense fallback={<div className="card" style={{ padding: 28, textAlign: 'center', color: 'var(--ink-muted)' }}>Đang nạp cơ sở dữ liệu 255 thuốc Tây y…</div>}>
+          <LazyWesternDrugs initialQuery={q} />
+        </Suspense>
       )}
     </div>
   );

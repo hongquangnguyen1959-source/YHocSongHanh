@@ -248,6 +248,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
         if (lower.endsWith(".webp")) return "image/webp";
         if (lower.endsWith(".woff2")) return "font/woff2";
+        if (lower.endsWith(".glb")) return "model/gltf-binary";
         return "application/octet-stream";
     }
 

@@ -10,9 +10,6 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { NavSection, StudyDocument } from '../types';
-import { YHCT_HERBS } from '../data/yhctHerbs';
-import { YHCT_FORMULAS } from '../data/yhctFormulas';
-import { YHCT_ACUPOINTS } from '../data/yhctAcupoints';
 import { YHHD_PATHOLOGY } from '../data/yhhdPathology';
 import { HERB_DRUG_INTERACTIONS } from '../data/yhhdPharmacology';
 import { FLASHCARDS, QUIZ_QUESTIONS } from '../data/studyBank';
@@ -58,13 +55,22 @@ export function HomeView({ documents, onNavigate, masteredCards, bestQuizScore }
               Hỏi Thầy Minh Y (AI)
             </button>
             <button
+              id="btn-hero-atlas3d"
+              type="button"
+              className="btn btn-yhct"
+              onClick={() => onNavigate('atlas3d')}
+            >
+              <BookOpen size={17} />
+              Mô hình 3D &amp; Huyệt đạo
+            </button>
+            <button
               id="btn-hero-library"
               type="button"
               className="btn btn-secondary"
               onClick={() => onNavigate('library')}
             >
               <BookOpen size={17} />
-              Thư viện tài liệu ({documents.length} bài)
+              Thư viện ({documents.length} bài)
             </button>
             <button
               id="btn-hero-practice"
@@ -83,9 +89,9 @@ export function HomeView({ documents, onNavigate, masteredCards, bestQuizScore }
       <section className="stats-strip" aria-label="Thống kê kho tài liệu">
         <div className="stat-tile">
           <span className="stat-value yhct">
-            {YHCT_HERBS.length} · {YHCT_FORMULAS.length} · {YHCT_ACUPOINTS.length}
+            300+ / 421+
           </span>
-          <span className="stat-label">Vị thuốc · Bài thuốc · Huyệt đạo YHCT</span>
+          <span className="stat-label">Vị thuốc Bensky / Huyệt WHO &amp; 3D</span>
         </div>
         <div className="stat-tile">
           <span className="stat-value yhhd">{YHHD_PATHOLOGY.length}</span>

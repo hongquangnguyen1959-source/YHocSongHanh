@@ -1,11 +1,18 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import { AlertTriangle, ChevronDown, ChevronUp, Search } from 'lucide-react';
 import { YHCT_HERBS } from '../data/yhctHerbs';
 import { YHCT_FORMULAS } from '../data/yhctFormulas';
 import { YHCT_ACUPOINTS } from '../data/yhctAcupoints';
 import { KEY_PULSES, THAP_BAT_PHAN, THAP_CUU_UY, TONGUE_GUIDE } from '../data/yhctSafety';
 
-type YhctTab = 'herbs' | 'formulas' | 'acupoints' | 'diagnostics' | 'safety';
+const LazyBenskyHerbs = lazy(() =>
+  import('./ydaotoanthu/YhctExtraTabs').then((m) => ({ default: m.BenskyHerbsPanel }))
+);
+const LazyTcmSyndromes = lazy(() =>
+  import('./ydaotoanthu/YhctExtraTabs').then((m) => ({ default: m.TcmSyndromesPanel }))
+);
+
+type YhctTab = 'herbs' | 'bensky' | 'formulas' | 'syndromes' | 'acupoints' | 'diagnostics' | 'safety';
 
 interface YhctAtlasViewProps {
   initialTab?: string;
@@ -21,7 +28,7 @@ export function YhctAtlasView({ initialTab, initialQuery }: YhctAtlasViewProps) 
   const [openFormula, setOpenFormula] = useState<string | null>(YHCT_FORMULAS[0].id);
 
   useEffect(() => {
-    if (initialTab && ['herbs', 'formulas', 'acupoints', 'diagnostics', 'safety'].includes(initialTab)) {
+    if (initialTab && ['herbs', 'bensky', 'formulas', 'syndromes', 'acupoints', 'diagnostics', 'safety'].includes(initialTab)) {
       setTab(initialTab as YhctTab);
     }
     if (initialQuery !== undefined) setQ(initialQuery);
@@ -74,7 +81,9 @@ export function YhctAtlasView({ initialTab, initialQuery }: YhctAtlasViewProps) 
       <div className="tabs-bar">
         {[
           { id: 'herbs', label: `Vị thuốc (${YHCT_HERBS.length})` },
+          { id: 'bensky', label: 'Dược điển Bensky (300+)' },
           { id: 'formulas', label: `Bài thuốc (${YHCT_FORMULAS.length})` },
+          { id: 'syndromes', label: '16 Hội chứng YHCT' },
           { id: 'acupoints', label: `Huyệt đạo (${YHCT_ACUPOINTS.length})` },
           { id: 'diagnostics', label: 'Thiệt chẩn & Mạch chẩn' },
           { id: 'safety', label: 'Thập bát phản · Thập cửu úy' },
@@ -413,6 +422,17 @@ export function YhctAtlasView({ initialTab, initialQuery }: YhctAtlasViewProps) 
             </table>
           </div>
         </>
+      )}
+      {tab === 'bensky' && (
+        <Suspense fallback={<div className="card" style={{ padding: 28, textAlign: 'center', color: 'var(--ink-muted)' }}>Đang nạp 300+ vị thuốc Dược điển Bensky…</div>}>
+          <LazyBenskyHerbs initialQuery={q} />
+        </Suspense>
+      )}
+
+      {tab === 'syndromes' && (
+        <Suspense fallback={<div className="card" style={{ padding: 28, textAlign: 'center', color: 'var(--ink-muted)' }}>Đang nạp 16 hội chứng biện chứng YHCT…</div>}>
+          <LazyTcmSyndromes initialQuery={q} />
+        </Suspense>
       )}
     </div>
   );

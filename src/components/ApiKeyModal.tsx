@@ -57,9 +57,9 @@ export function ApiKeyModal({ open, onClose, onKeyChange }: ApiKeyModalProps) {
               <Key size={18} />
             </div>
             <div>
-              <h3 style={{ fontSize: '1.05rem' }}>AI Nội Tại &amp; Khóa Gemini (Tùy chọn)</h3>
+              <h3 style={{ fontSize: '1.05rem' }}>AI Nội Tại &amp; Khóa Gemini Live (Tùy chọn)</h3>
               <p style={{ fontSize: '0.76rem', color: 'var(--ok)', fontWeight: 600 }}>
-                Mặc định app tự giảng 100% từ kho học liệu — không cần API Key.
+                Mặc định học offline miễn phí — gắn khóa để bật nói chuyện trực tiếp giọng nam Charon.
               </p>
             </div>
           </div>

@@ -121,7 +121,12 @@ export function MedicalTeacherView({
 
   const endRef = useRef<HTMLDivElement>(null);
   const recRef = useRef<SpeechRecognitionLike | null>(null);
+  const messagesRef = useRef<ChatMessage[]>(messages);
   const hasGemini = apiKey.trim().length >= 15;
+
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -219,8 +224,10 @@ export function MedicalTeacherView({
     recRef.current = rec;
   };
 
-  const handleAppendVoiceTurn = (u: ChatMessage, a: ChatMessage) => {
-    onMessagesChange([...messages, u, a]);
+  const handleAppendVoiceMessage = (msg: ChatMessage) => {
+    const next = [...messagesRef.current, msg];
+    messagesRef.current = next;
+    onMessagesChange(next);
   };
 
   return (
@@ -237,12 +244,12 @@ export function MedicalTeacherView({
             <div className="chip-row" style={{ marginBottom: 4 }}>
               <span className="tag tag-jade">AI Giảng Sư Đông – Tây Y</span>
               <span className={`tag ${hasGemini ? 'tag-ok' : 'tag-yhhd'}`}>
-                {hasGemini ? 'Gemini AI đang bật' : 'AI Nội Tại (Offline)'}
+                {hasGemini ? 'Gemini Live · Charon sẵn sàng' : 'AI Nội Tại (Offline)'}
               </span>
             </div>
             <h1 className="teacher-name">Thầy Minh Y</h1>
             <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
-              Giảng giải YHCT, YHHĐ, Nam dược, tương tác thuốc &amp; ca lâm sàng — bám sát {documents.length} chuyên khảo trong ứng dụng.
+              Đối thoại trực tiếp bằng giọng nam AI Charon hoặc nhắn tin học YHCT, YHHĐ, Nam dược &amp; tương tác thuốc — bám sát {documents.length} chuyên khảo.
             </p>
           </div>
         </div>
@@ -255,7 +262,7 @@ export function MedicalTeacherView({
             onClick={() => setVoiceModalOpen(true)}
           >
             <AudioLines size={15} />
-            Phòng giảng giọng nói
+            Nói chuyện trực tiếp
           </button>
           <button
             id="btn-api-key"
@@ -480,7 +487,8 @@ export function MedicalTeacherView({
         focus={focus}
         apiKey={apiKey}
         documents={documents}
-        onAppendTurn={handleAppendVoiceTurn}
+        onAppendMessage={handleAppendVoiceMessage}
+        onOpenApiKey={() => setKeyModalOpen(true)}
       />
     </div>
   );

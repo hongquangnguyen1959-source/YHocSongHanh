@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import { FLASHCARDS, QUIZ_QUESTIONS } from '../data/studyBank';
 import { SrsProgress } from '../types';
+import { PresetCasesPanel } from './ydaotoanthu/PresetCasesPanel';
 
 interface PracticeViewProps {
   srs: SrsProgress;
@@ -10,7 +11,7 @@ interface PracticeViewProps {
   onSaveQuizScore: (score: number) => void;
 }
 
-type PracticeTab = 'flashcards' | 'quiz';
+type PracticeTab = 'flashcards' | 'quiz' | 'cases';
 
 export function PracticeView({ srs, onUpdateSrs, bestQuizScore, onSaveQuizScore }: PracticeViewProps) {
   const [tab, setTab] = useState<PracticeTab>('flashcards');
@@ -107,6 +108,13 @@ export function PracticeView({ srs, onUpdateSrs, bestQuizScore, onSaveQuizScore 
           onClick={() => setTab('quiz')}
         >
           Trắc nghiệm &amp; Ca lâm sàng ({QUIZ_QUESTIONS.length})
+        </button>
+        <button
+          type="button"
+          className={`tab-btn ${tab === 'cases' ? 'active' : ''}`}
+          onClick={() => setTab('cases')}
+        >
+          4 Hồ sơ bệnh án mẫu (Tứ chẩn)
         </button>
       </div>
 
@@ -305,6 +313,7 @@ export function PracticeView({ srs, onUpdateSrs, bestQuizScore, onSaveQuizScore 
           ) : null}
         </div>
       )}
+      {tab === 'cases' && <PresetCasesPanel />}
     </div>
   );
 }

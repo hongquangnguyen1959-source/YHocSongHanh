@@ -6,6 +6,14 @@ import { EMERGENCY_TT51, LAB_REFERENCES, YHHD_PATHOLOGY } from '../data/yhhdPath
 import { HERB_DRUG_INTERACTIONS, YHHD_DRUG_CLASSES } from '../data/yhhdPharmacology';
 import { CLASSIC_BIBLIOGRAPHY, INTEGRATIVE_BRIDGES } from '../data/integrativeMatrix';
 import { KEY_PULSES, MERIDIAN_CLOCK, NGU_HANH_DATA, THAP_BAT_PHAN, THAP_CUU_UY, TONGUE_GUIDE } from '../data/yhctSafety';
+import { COMPLETE_ACUPOINT_CLINICAL_DB } from '../data/ydaotoanthu/acupoints';
+import { TUNG_POINTS } from '../data/ydaotoanthu/tungPoints';
+import { JIA_YI_CONTRAINDICATIONS } from '../data/ydaotoanthu/jiaYiJingData';
+import { HERBAL_MATERIA } from '../data/ydaotoanthu/herbalMateria';
+import { TCM_SYNDROMES } from '../data/ydaotoanthu/tcmSyndromes';
+import { WESTERN_DISEASES } from '../data/ydaotoanthu/westernDiseases';
+import { WESTERN_DRUGS_DATABASE } from '../data/ydaotoanthu/westernDrugs';
+import { MEDICAL_BOOKS } from '../data/ydaotoanthu/medicalBooks';
 
 export interface RagHit {
   score: number;
@@ -330,8 +338,164 @@ export function retrieveMedicalPassages(
     });
   }
 
+  // Expanded Ydaotoanthu Clinical Acupoints (421 WHO + Extra)
+  if (tokens.length > 0 || rawFold.length >= 2) {
+    for (const [code, ap] of Object.entries(COMPLETE_ACUPOINT_CLINICAL_DB)) {
+      const codeFold = code.toLowerCase();
+      const exactCode = rawFold.includes(codeFold) || rawFold.includes(codeFold.replace('-', ' '));
+      const sc = scoreMatch(`${code} ${ap.chineseName || ''} ${ap.actions} ${ap.indications.join(' ')} ${ap.specialRole}`, tokens, rawFold) + (exactCode ? 16 : 0) + focusBoost('Huyệt');
+      if (sc >= 7) {
+        hits.push({
+          score: sc,
+          title: `Huyệt ${code} (${ap.specialRole || 'Chuẩn WHO'})`,
+          source: 'Y Đạo Toàn Thư — 421 Huyệt Lâm Sàng WHO',
+          category: 'Huyệt đạo 3D',
+          excerpt: `Vị trí: ${ap.location} Giải phẫu: ${ap.anatomy} Độ sâu: ${ap.depth} Công năng: ${ap.actions} Chủ trị: ${ap.indications.slice(0, 4).join('; ')}`,
+          link: { label: `Mở Huyệt ${code} (3D Atlas)`, section: 'atlas3d', subTab: 'who421', query: code },
+        });
+      }
+    }
+
+    // Master Tung Points
+    for (const tp of TUNG_POINTS) {
+      const nameFold = foldVi(tp.name);
+      const exactTung = rawFold.includes(tp.code.toLowerCase()) || (nameFold.length >= 4 && rawFold.includes(nameFold));
+      const sc = scoreMatch(`${tp.code} ${tp.name} ${tp.zone} ${tp.indications.slice(0, 5).join(' ')}`, tokens, rawFold) + (exactTung ? 15 : 0) + focusBoost('Huyệt');
+      if (sc >= 8) {
+        hits.push({
+          score: sc,
+          title: `Đổng Thị ĐT ${tp.code} — ${tp.vietnameseName}`,
+          source: tp.sourceBook,
+          category: 'Đổng Thị Kỳ Huyệt',
+          excerpt: `Vị trí: ${tp.location.slice(0, 220)}. Chủ trị: ${tp.indications.slice(0, 5).join('; ')}. Châm pháp: ${tp.needlingMethod.slice(0, 180)}`,
+          link: { label: `Tra ĐT ${tp.code} ${tp.name}`, section: 'atlas3d', subTab: 'tung', query: tp.code },
+        });
+      }
+    }
+
+    // Jia Yi Jing contraindication rules
+    if (rawFold.includes('giap at') || rawFold.includes('cam cham') || rawFold.includes('cam cuu') || rawFold.includes('chong chi dinh cham')) {
+      for (const jr of JIA_YI_CONTRAINDICATIONS) {
+        const sc = scoreMatch(`${jr.code} ${jr.name} ${jr.classicalRule} ${jr.modernAnatomyReason}`, tokens, rawFold) + 5;
+        if (sc >= 7) {
+          hits.push({
+            score: sc,
+            title: `Giáp Ất Kinh — Cấm kỵ ${jr.name} (${jr.code})`,
+            source: 'Châm Cứu Giáp Ất Kinh (Hoàng Phủ Mật)',
+            category: 'An toàn châm cứu',
+            excerpt: `Quy tắc cổ: ${jr.classicalRule} Giải phẫu YHHĐ: ${jr.modernAnatomyReason}`,
+            link: { label: 'Mở Cấm kỵ Giáp Ất Kinh', section: 'atlas3d', subTab: 'jiayi' },
+          });
+        }
+      }
+    }
+
+    // Bensky 300+ Herbal Materia Medica
+    for (const h of HERBAL_MATERIA) {
+      const nameFold = foldVi(h.vietnameseName);
+      const exactHerb = nameFold.length >= 3 && rawFold.includes(nameFold);
+      const sc = scoreMatch(`${h.vietnameseName} ${h.pinyinName} ${h.botanicalName} ${h.actions.join(' ')} ${h.clinicalIndications.join(' ')}`, tokens, rawFold) + (exactHerb ? 12 : 0) + focusBoost('Vị thuốc');
+      if (sc >= 8) {
+        hits.push({
+          score: sc,
+          title: `Dược điển Bensky: ${h.vietnameseName} (${h.pinyinName})`,
+          source: 'Chinese Herbal Medicine — Dan Bensky 3rd Ed.',
+          category: 'Vị thuốc Bensky',
+          excerpt: `Tính vị: ${h.properties.nature}, ${h.properties.flavors.join(', ')}; Quy kinh: ${h.properties.channels.join(', ')}. Liều: ${h.dosageGram}. Công năng: ${h.actions.join('; ')}. Kiêng kỵ: ${h.contraindications}`,
+          link: { label: `Tra Bensky: ${h.vietnameseName}`, section: 'yhct', subTab: 'bensky', query: h.vietnameseName },
+        });
+      }
+    }
+
+    // 16 TCM Syndromes
+    for (const s of TCM_SYNDROMES) {
+      const nameFold = foldVi(s.name);
+      const sc = scoreMatch(`${s.name} ${s.englishName} ${s.keyEtiology} ${s.treatmentPrinciple} ${s.primaryHerbalFormula.name} ${s.westernCorrelations.diseases.join(' ')}`, tokens, rawFold) + (rawFold.includes(nameFold) ? 14 : 0) + focusBoost('YHCT');
+      if (sc >= 7) {
+        hits.push({
+          score: sc,
+          title: `Hội chứng YHCT: ${s.name}`,
+          source: 'Y Đạo Toàn Thư — 16 Hội chứng biện chứng',
+          category: 'Hội chứng YHCT',
+          excerpt: `Pháp trị: ${s.treatmentPrinciple}. Mạch: ${s.pulseSigns.type}. Lưỡi: ${s.tongueSigns.body} (${s.tongueSigns.coating}). Bài thuốc: ${s.primaryHerbalFormula.name}. Liên hệ Tây y: ${s.westernCorrelations.diseases.slice(0, 3).join(', ')}`,
+          link: { label: `Xem hội chứng ${s.name}`, section: 'yhct', subTab: 'syndromes', query: s.name },
+        });
+      }
+    }
+
+    // 24 Western Diseases (Guyton physiology + nutrition)
+    for (const d of WESTERN_DISEASES) {
+      const nameFold = foldVi(d.nameVi);
+      const sc = scoreMatch(`${d.nameVi} ${d.nameEn} ${d.icd10} ${d.tcmSyndromeCorrespondence} ${d.guytonPhysiology.system}`, tokens, rawFold) + (rawFold.includes(nameFold) ? 12 : 0) + focusBoost('YHHĐ');
+      if (sc >= 7) {
+        hits.push({
+          score: sc,
+          title: `Bệnh học Guyton: ${d.nameVi} (${d.icd10})`,
+          source: 'Guyton & Hall · Dinh dưỡng lâm sàng',
+          category: 'Bệnh học YHHĐ',
+          excerpt: `${d.guytonPhysiology.homeostasisDisruption} Đối chiếu YHCT: ${d.tcmSyndromeCorrespondence}. Cờ đỏ: ${d.redFlags[0] || ''}`,
+          link: { label: `Mở ${d.nameVi}`, section: 'yhhd', subTab: 'guyton_diseases', query: d.nameVi },
+        });
+      }
+    }
+
+    // 255 Western Drugs
+    const GENERIC_DRUG_PREFIX = new Set(['huyet', 'vitamin', 'natri', 'kali', 'canxi', 'magie', 'tinh', 'dich', 'nuoc', 'chiet', 'dung', 'duong', 'muoi']);
+    for (const d of WESTERN_DRUGS_DATABASE) {
+      const activeFold = foldVi(d.activeIngredient.split('(')[0]);
+      const activeBase = activeFold.split(' ')[0] || '';
+      const brandHit = d.commonBrandNames.some((b) => b.length >= 4 && rawFold.includes(foldVi(b)));
+      const exactDrug =
+        (activeFold.length >= 4 && rawFold.includes(activeFold)) ||
+        (activeBase.length >= 5 && !GENERIC_DRUG_PREFIX.has(activeBase) && rawFold.includes(` ${activeBase} `) || (activeBase.length >= 5 && !GENERIC_DRUG_PREFIX.has(activeBase) && new RegExp(`\\b${activeBase}\\b`).test(rawFold))) ||
+        brandHit;
+      const sc = scoreMatch(`${d.activeIngredient} ${d.groupName} ${d.commonBrandNames.join(' ')} ${d.indications.join(' ')}`, tokens, rawFold) + (exactDrug ? 18 : 0) + focusBoost('Dược lý');
+      if (sc >= 8) {
+        hits.push({
+          score: sc,
+          title: `Thuốc Tây y: ${d.activeIngredient}`,
+          source: `Dược thư — Nhóm ${d.category} (${d.groupName})`,
+          category: 'Thuốc Tây y',
+          excerpt: `Biệt dược: ${d.commonBrandNames.slice(0, 4).join(', ')}. Cơ chế: ${d.mechanismOfAction}. Liều chuẩn: ${d.standardDosage}. Chống chỉ định: ${d.contraindications.slice(0, 3).join('; ')}`,
+          link: { label: `Tra thuốc ${d.activeIngredient.split('(')[0].trim()}`, section: 'yhhd', subTab: 'drug_db', query: d.activeIngredient.split('(')[0].trim() },
+        });
+      }
+    }
+
+    // 81 Medical Books Vault
+    for (const b of MEDICAL_BOOKS) {
+      const sc = scoreMatch(`${b.title} ${b.author} ${b.categoryLabel} ${b.summary}`, tokens, rawFold);
+      if (sc >= 8) {
+        hits.push({
+          score: sc,
+          title: `Y thư: ${b.title}`,
+          source: `${b.author} (${b.categoryLabel})`,
+          category: 'Kho 81 sách Y Đạo Toàn Thư',
+          excerpt: b.summary.slice(0, 320),
+          link: { label: 'Mở Kho 81 sách', section: 'integrative', subTab: 'vault81' },
+        });
+      }
+    }
+  }
+
   hits.sort((a, b) => b.score - a.score);
-  return hits.slice(0, limit);
+  const picked: RagHit[] = [];
+  const catCounts = new Map<string, number>();
+  const overflow: RagHit[] = [];
+  for (const h of hits) {
+    const cnt = catCounts.get(h.category) || 0;
+    if (cnt < 2 && picked.length < limit) {
+      picked.push(h);
+      catCounts.set(h.category, cnt + 1);
+    } else {
+      overflow.push(h);
+    }
+  }
+  for (const h of overflow) {
+    if (picked.length >= limit) break;
+    picked.push(h);
+  }
+  return picked;
 }
 
 /**
@@ -350,7 +514,7 @@ export function buildOfflineTeacherReply(
     return {
       text: `**Thầy Minh Y xin chào em.**\n\nRất vui được đồng hành cùng em hôm nay trên con đường học tập **Y học cổ truyền (YHCT)** và **Y học hiện đại (YHHĐ)**.\n\nEm đang muốn cùng Thầy tìm hiểu chủ đề nào? Em có thể hỏi về lý luận Âm Dương – Ngũ Hành, phân tích một vị thuốc / bài thuốc cổ phương, cách định vị huyệt đạo an toàn, phác đồ bệnh học Bộ Y tế, **tương tác thuốc Đông – Tây y**, hay thử một tình huống cấp cứu cờ đỏ! *(Hiện đang chạy Chế độ AI Nội Tại offline — hoàn toàn miễn phí và không cần API Key.)*`,
       links: [
-        { label: 'Thư viện 14 chuyên khảo', section: 'library' },
+        { label: `Thư viện ${documents.length} chuyên khảo`, section: 'library' },
         { label: 'Tra cứu tương tác thuốc', section: 'integrative', subTab: 'interactions' },
       ],
     };
@@ -377,7 +541,7 @@ export function buildOfflineTeacherReply(
   }
 
   const primary = hits[0];
-  const secondary = hits.slice(1, 3);
+  const secondary = hits.slice(1, 4);
   const isSafetyUrgent =
     /phan ve|soc|dot quy|meo mieng|dau nguc|xuat huyet|sot xuat huyet|warfarin|phu tu|cam thao|bi tieu|tu hai|mang thai|co thai/.test(f);
 

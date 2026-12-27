@@ -4,6 +4,7 @@ export type NavSection =
   | 'home'
   | 'teacher'
   | 'library'
+  | 'atlas3d'
   | 'yhct'
   | 'yhhd'
   | 'integrative'

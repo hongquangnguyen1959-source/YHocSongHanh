@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="vn.yhocsonghanh.app"
-    android:versionCode="3"
-    android:versionName="1.2.0">
+    android:versionCode="4"
+    android:versionName="1.3.0">
 
     <uses-sdk
         android:minSdkVersion="24"
         android:targetSdkVersion="35" />
 
-    <!-- Optional internet for Google Fonts / optional Gemini AI key; app works 100% offline -->
+    <!-- Optional internet for Google Fonts / Gemini Live voice & API; app works 100% offline -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Optional microphone permission for speaking questions to Thầy Minh Y -->
+    <!-- Microphone & audio routing permissions for real-time voice teaching with Thầy Minh Y -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
     <application
         android:allowBackup="true"
