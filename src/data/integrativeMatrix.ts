@@ -1,0 +1,193 @@
+import { IntegrativeDiseaseBridge, ClassicBibliographyItem } from '../types';
+
+export const INTEGRATIVE_BRIDGES: IntegrativeDiseaseBridge[] = [
+  {
+    id: 'br-tha',
+    disease: 'Tăng huyết áp',
+    yhhdView: {
+      diagnosis: 'HA phòng khám ≥ 140/90 mmHg (theo dõi HBPM/ABPM, tầm soát tổn thương cơ quan đích tim–thận–não–mắt).',
+      standardCare: 'Thuốc hạ áp nền tảng (ACEi/ARB + CCB/Thiazide), ăn nhạt < 5g muối/ngày, vận động 150 phút/tuần.',
+      monitoring: 'Đo HA sáng–tối tại nhà, eGFR/UACR, K+, ECG mỗi năm.',
+    },
+    yhctView: {
+      diseaseName: 'Huyễn vựng / Đầu thống',
+      patterns: ['Can dương thượng cang (đau đầu, mặt đỏ, cáu gắt, mạch huyền)', 'Can thận âm hư (ù tai, đau lưng, ngủ kém)', 'Đàm thấp trở trệ (nặng đầu, béo phì, rêu nhớt)'],
+      formulas: ['Thiên ma câu đằng ẩm', 'Kỷ cúc địa hoàng hoàn', 'Bán hạ bạch truật thiên ma thang'],
+      acupoints: ['Thái xung (LR3)', 'Phong trì (GB20)', 'Khúc trì (LI11)', 'Túc tam lý (ST36)', 'Dũng tuyền (KI1)'],
+    },
+    safeSynergy: 'Duy trì thuốc hạ áp Tây y đúng giờ; YHCT (châm cứu/xoa bóp, dưỡng sinh, thuốc thảo dược đúng thể không chứa Cam thảo liều cao hay Ma hoàng) giúp cải thiện đau đầu, mất ngủ và hỗ trợ kiểm soát căng thẳng.',
+    redFlags: ['HA ≥ 180/120 mmHg kèm đau ngực, khó thở, yếu liệt, nhìn mờ → CẤP CỨU ngay, KHÔNG tự bấm huyệt chờ hạ áp!'],
+  },
+  {
+    id: 'br-dtd',
+    disease: 'Đái tháo đường típ 2',
+    yhhdView: {
+      diagnosis: 'FPG ≥ 7,0 mmol/L, HbA1c ≥ 6,5%, OGTT 2h ≥ 11,1 mmol/L (QĐ 5481/QĐ-BYT).',
+      standardCare: 'Metformin + SGLT2i/GLP-1RA (ưu tiên bảo vệ tim thận) + kiểm soát HA & LDL-C.',
+      monitoring: 'HbA1c 3–6 tháng, soi đáy mắt, UACR/eGFR & khám bàn chân hàng năm.',
+    },
+    yhctView: {
+      diseaseName: 'Tiêu khát',
+      patterns: ['Thượng tiêu (Phế nhiệt khát nhiều)', 'Trung tiêu (Vị nhiệt ăn nhanh đói)', 'Hạ tiêu (Thận âm hư / Thận âm dương lưỡng hư)'],
+      formulas: ['Lục vị địa hoàng hoàn gia giảm', 'Ngọc nữ tiễn (Vị nhiệt)', 'Thận khí hoàn (dương hư)'],
+      acupoints: ['Túc tam lý (ST36)', 'Tam âm giao (SP6)', 'Thận du (BL23)', 'Thái khê (KI3) — chú ý da chân!'],
+    },
+    safeSynergy: 'Kết hợp dinh dưỡng, vận động Thái cực/khí công, thảo dược hỗ trợ khi đã theo dõi đường huyết mao mạch chặt chẽ. KHÔNG được tự ngưng Insulin/Metformin để uống nước lá!',
+    redFlags: ['Hạ đường huyết < 3,9 mmol/L', 'Đường huyết > 14 mmol/L kèm đau bụng nôn ói, thở nhanh (DKA/HHS)', 'Loét nhiễm trùng bàn chân'],
+  },
+  {
+    id: 'br-dau-tk-toa',
+    disease: 'Thoái hóa cột sống & Đau thần kinh tọa',
+    yhhdView: {
+      diagnosis: 'Khám thần kinh cơ xương khớp (Lasègue, phản xạ gân xương, cơ lực L4–S1); X-quang/MRI khi có chỉ định.',
+      standardCare: 'Giảm đau hợp lý (ngắn ngày), giãn cơ, vật lý trị liệu kéo giãn & tập mạnh cơ lõi.',
+      monitoring: 'Đánh giá mức đau VAS, tiến triển yếu cơ/tê bì, an toàn dạ dày–thận nếu dùng NSAIDs.',
+    },
+    yhctView: {
+      diseaseName: 'Yêu cước thống / Tý chứng',
+      patterns: ['Phong hàn thấp tý (đau tăng khi lạnh ẩm)', 'Khí trệ huyết ứ (đau chói sau mang vác sai tư thế)', 'Can thận hư (đau âm ỉ mạn ở người lớn tuổi)'],
+      formulas: ['Độc hoạt ký sinh thang', 'Thân thống trục ứ thang', 'Hữu quy ẩm gia giảm'],
+      acupoints: ['Ủy trung (BL40)', 'Hoàn khiêu (GB30)', 'Dương lăng tuyền (GB34)', 'Thận du (BL23)', 'Giáp tích vùng L4–S1'],
+    },
+    safeSynergy: 'Đây là thế mạnh VÀNG của Đông – Tây y kết hợp! Điện châm, thủy châm/cấy chỉ đúng vô khuẩn + xoa bóp bấm huyệt + tập vật lý trị liệu giúp giảm đau bền vững và giảm phụ thuộc NSAIDs!',
+    redFlags: ['Bí tiểu/tiểu không tự chủ, tê vùng yên ngựa → HỘI CHỨNG CHÙM ĐUÔI NGỰA (mổ cấp cứu!)', 'Yếu liệt rũ bàn chân tăng nhanh, sốt kèm đau lưng (nghi áp xe/lao cột sống)'],
+  },
+  {
+    id: 'br-gerd',
+    disease: 'Viêm dạ dày – Trào ngược dạ dày (GERD)',
+    yhhdView: {
+      diagnosis: 'Lâm sàng ợ nóng/đau thượng vị; nội soi & test H. pylori khi cần.',
+      standardCare: 'PPI đúng giờ trước ăn sáng 30 phút, diệt H. pylori nếu dương tính, chỉnh lối sống ăn ngủ.',
+      monitoring: 'Đáp ứng sau 4–8 tuần; tái khám kiểm tra diệt H. pylori nếu có loét.',
+    },
+    yhctView: {
+      diseaseName: 'Vị quản thống / Thôn toan',
+      patterns: ['Can khí phạm vị (đau khi stress, ợ chua)', 'Tỳ vị hư hàn (đau âm ỉ thích ấm)', 'Vị nhiệt / thấp nhiệt (nóng rát, đắng miệng)'],
+      formulas: ['Sài hồ sơ can tán + Tả kim hoàn', 'Hoàng kỳ kiến trung thang', 'Bình vị tán (đầy trướng thấp trệ)'],
+      acupoints: ['Trung quản (CV12)', 'Túc tam lý (ST36)', 'Nội quan (PC6)', 'Thái xung (LR3)'],
+    },
+    safeSynergy: 'Tây y kiểm soát acid cấp & diệt H. pylori; YHCT hỗ trợ điều hòa nhu động, giảm stress trục não–ruột (Can–Tỳ) và duy trì tái phát thấp.',
+    redFlags: ['Nôn máu, phân đen, sụt cân nhanh, nuốt nghẹn tăng dần, thiếu máu → Nội soi cấp!'],
+  },
+  {
+    id: 'br-mat-ngu',
+    disease: 'Mất ngủ mạn tính',
+    yhhdView: {
+      diagnosis: 'Đánh giá thói quen ngủ, sàng lọc trầm cảm (PHQ-9), lo âu (GAD-7), ngưng thở khi ngủ (OSA), cường giáp.',
+      standardCare: 'CBT-I là trị liệu hàng đầu; dùng thuốc ngủ ngắn ngày thận trọng theo bác sĩ.',
+      monitoring: 'Nhật ký giấc ngủ 2 tuần, đánh giá tỉnh táo ban ngày.',
+    },
+    yhctView: {
+      diseaseName: 'Thất miên / Bất mị',
+      patterns: ['Tâm tỳ lưỡng hư (khó ngủ, hay mơ, mệt)', 'Tâm thận bất giao (bồn chồn, nóng chân tay, tỉnh sớm)', 'Can uất hóa hỏa / Đàm nhiệt nội nhiễu'],
+      formulas: ['Quy tỳ thang', 'Thiên vương bổ tâm đan', 'Ôn đởm thang', 'Toan táo nhân thang'],
+      acupoints: ['Thần môn (HT7)', 'Nội quan (PC6)', 'Tam âm giao (SP6)', 'Ấn đường (EX-HN3)', 'Bách hội (GV20)', 'An miên'],
+    },
+    safeSynergy: 'Châm cứu/bấm huyệt + ngâm chân nước ấm + thở bụng chậm + CBT-I mang lại hiệu quả cộng hưởng xuất sắc mà tránh lệ thuộc thuốc ngủ!',
+    redFlags: ['Ngáy to ngưng thở khi ngủ + buồn ngủ ngày (cần đo đa ký giấc ngủ)', 'Ý nghĩ tự hại/trầm cảm nặng'],
+  },
+  {
+    id: 'br-dot-quy-phcn',
+    disease: 'Phục hồi chức năng sau đột quỵ',
+    yhhdView: {
+      diagnosis: 'Ổn định huyết động/CT não trước; lượng giá vận động, nuốt, ngôn ngữ, phòng tái phát (chống đông/statin/HA).',
+      standardCare: 'Tập vật lý trị liệu, hoạt động trị liệu, ngôn ngữ trị liệu sớm.',
+      monitoring: 'Phòng té ngã, viêm phổi hít, loét tỳ đè, theo dõi INR/chảy máu.',
+    },
+    yhctView: {
+      diseaseName: 'Trúng phong di chứng',
+      patterns: ['Khí hư huyết ứ (yếu liệt mềm, tê)', 'Can thận âm hư phong đàm (co cứng cơ, nói ngọng)'],
+      formulas: ['Bổ dương hoàn ngũ thang (gia giảm theo bác sĩ — chú ý tương tác chống đông!)'],
+      acupoints: ['Kiên ngung, Khúc trì (LI11), Hợp cốc (LI4), Hoàn khiêu (GB30), Túc tam lý (ST36), Dương lăng tuyền (GB34), đầu châm vùng vận động'],
+    },
+    safeSynergy: 'Phối hợp PHCN Tây y + Châm cứu/Xoa bóp YHCT giúp tăng tốc phục hồi vận động chi & rối loạn nuốt. BẮT BUỘC kiểm tra tình trạng dùng Warfarin/DOAC trước châm cứu sâu!',
+    redFlags: ['Đột ngột yếu liệt nặng thêm, lơ mơ, nôn ói, đau đầu dữ dội → Tái phát đột quỵ cấp!'],
+  },
+  {
+    id: 'br-viem-mui',
+    disease: 'Viêm mũi dị ứng & Hen ổn định',
+    yhhdView: {
+      diagnosis: 'Hắt hơi, chảy mũi trong, ngứa mũi mắt theo mùa/dị nguyên; hô hấp ký nếu nghi hen đi kèm.',
+      standardCare: 'Rửa mũi nước muối sinh lý, xịt corticoid mũi tại chỗ, kháng histamin thế hệ 2 (ít buồn ngủ).',
+      monitoring: 'Tránh dị nguyên, kiểm tra tuân thủ bình xịt.',
+    },
+    yhctView: {
+      diseaseName: 'Tỵ cừu / Háo suyễn',
+      patterns: ['Phế khí hư hàn (dễ lạnh hắt hơi sáng sớm)', 'Tỳ phế khí hư', 'Phế kinh uất nhiệt'],
+      formulas: ['Ngọc bình phong tán (phòng tái phát!)', 'Thương nhĩ tử tán', 'Tiểu thanh long thang (thể hàn ẩm)'],
+      acupoints: ['Nghinh hương (LI20)', 'Ấn đường (EX-HN3)', 'Hợp cốc (LI4)', 'Phế du (BL13)', 'Đại chùy (GV14)'],
+    },
+    safeSynergy: 'Cắt cơn/viêm cấp bằng thuốc Tây y an toàn; giai đoạn ổn định bồi bổ Phế Tỳ (Ngọc bình phong tán, cấy chỉ/thiên cứu huyệt Phế du) giúp giảm tần suất tái phát.',
+    redFlags: ['Khò khè dữ dội, khó thở không nói tròn câu, tím môi, SpO₂ giảm → Cơn hen nặng cấp cứu!'],
+  },
+  {
+    id: 'br-cam-cum',
+    disease: 'Cảm cúm / Nhiễm khuẩn hô hấp trên nhẹ',
+    yhhdView: {
+      diagnosis: 'Sốt, đau họng, ho, nghẹt mũi cấp; phân biệt virus vs liên cầu A vs cúm mùa vs COVID-19/Dengue.',
+      standardCare: 'Nghỉ ngơi, bù nước, Paracetamol hạ sốt; KHÔNG dùng kháng sinh thường quy khi nghi virus!',
+      monitoring: 'Sốt, nhịp thở, SpO₂.',
+    },
+    yhctView: {
+      diseaseName: 'Cảm mạo (Phong hàn vs Phong nhiệt)',
+      patterns: ['Phong hàn (sợ lạnh nhiều, mũi trong, không khát)', 'Phong nhiệt (sốt nóng, đau họng, khát, đờm vàng)'],
+      formulas: ['Quế chi thang / Hương tô tán / Cháo tía tô gừng hành (phong hàn)', 'Ngân kiều tán / Tang cúc ẩm (phong nhiệt)'],
+      acupoints: ['Phong trì (GB20)', 'Hợp cốc (LI4)', 'Liệt khuyết (LU7)', 'Đại chùy (GV14)', 'Ngoại quan (TE5)'],
+    },
+    safeSynergy: 'Đa số cảm nhẹ tự giới hạn; xông hơi lá Nam dược an toàn (không xông cho người sốt cao mất nước/sốt xuất huyết/trẻ nhỏ tránh bỏng!), trà gừng ấm/Ngân kiều đúng thể giúp mau hồi phục.',
+    redFlags: ['Sốt cao > 3 ngày không giảm, khó thở, đau ngực, li bì, nổi ban xuất huyết → Tầm soát viêm phổi/Dengue/nhiễm khuẩn nặng!'],
+  },
+  {
+    id: 'br-ibs',
+    disease: 'Hội chứng ruột kích thích (IBS)',
+    yhhdView: {
+      diagnosis: 'Tiêu chuẩn Rome IV (đau bụng tái diễn liên quan đại tiện/thay đổi tính chất phân, không có cờ đỏ).',
+      standardCare: 'Chế độ ăn low-FODMAP thử nghiệm, thuốc chống co thắt, điều hòa nhu động, hỗ trợ tâm lý.',
+      monitoring: 'Loại trừ IBD/polyp/ung thư đại tràng nếu có dấu hiệu báo động.',
+    },
+    yhctView: {
+      diseaseName: 'Tiết tả / Phúc thống (Can tỳ bất hòa)',
+      patterns: ['Can khí thừa tỳ (căng thẳng là đau bụng đi ngoài ngay)', 'Tỳ vị hư hàn (ăn đồ lạnh là tiêu lỏng)'],
+      formulas: ['Thống tả yếu phương (Bạch truật, Bạch thược, Trần bì, Phòng phong!)', 'Sâm linh bạch truật tán'],
+      acupoints: ['Túc tam lý (ST36)', 'Trung quản (CV12)', 'Thái xung (LR3)', 'Thiên khu (ST25)'],
+    },
+    safeSynergy: 'Trục não – ruột trong YHHĐ tương đồng sâu sắc với Can – Tỳ trong YHCT! Phối hợp Thống tả yếu phương + low-FODMAP + thư giãn thần kinh đem lại hiệu quả rất cao.',
+    redFlags: ['Tiêu máu, sụt cân, thiếu máu, sốt, khởi phát mới sau 50 tuổi, đau bụng đánh thức nửa đêm → Nội soi đại tràng!'],
+  },
+  {
+    id: 'br-tien-dinh',
+    disease: 'Rối loạn tiền đình ngoại biên & Đau đầu căng cơ',
+    yhhdView: {
+      diagnosis: 'Chóng mặt xoay tròn theo tư thế (BPPV — nghiệm pháp Dix-Hallpike), đau đầu căng cơ vs Migraine; loại trừ nguyên nhân trung ương (HINTS).',
+      standardCare: 'Nghiệm pháp tái định vị sỏi tai (Epley) cho BPPV; thuốc giảm chóng mặt ngắn ngày (< 3–5 ngày).',
+      monitoring: 'Đánh giá dấu hiệu thần kinh khu trú.',
+    },
+    yhctView: {
+      diseaseName: 'Huyễn vựng (Đàm thấp / Khí huyết hư / Can dương)',
+      patterns: ['Đàm trọc trung trở (chóng mặt nặng đầu buồn nôn)', 'Khí huyết lưỡng hư (hoa mắt khi đứng dậy mệt mỏi)'],
+      formulas: ['Bán hạ bạch truật thiên ma thang', 'Quy tỳ thang gia giảm'],
+      acupoints: ['Phong trì (GB20)', 'Nội quan (PC6)', 'Bách hội (GV20)', 'Phong long (ST40)', 'Thái xung (LR3)'],
+    },
+    safeSynergy: 'BPPV chữa dứt điểm bằng nghiệm pháp Epley; các triệu chứng váng đầu, đau căng cổ vai gáy đi kèm cải thiện rất tốt nhờ châm cứu/xoa bóp vùng cổ gáy.',
+    redFlags: ['Chóng mặt kèm yếu liệt, nhìn đôi, nói ngọng, đau đầu sét đánh → NGHI ĐỘT QUỴ HỐ SAU / XUẤT HUYẾT NÃO!'],
+  },
+];
+
+export const CLASSIC_BIBLIOGRAPHY: ClassicBibliographyItem[] = [
+  { id: 'b1', title: 'Hoàng Đế Nội Kinh (Tố Vấn & Linh Khu)', author: 'Khuyết danh (tập đại thành Chiến Quốc – Tây Hán)', era: 'Cổ đại (~475 TCN–206 TCN)', track: 'yhct', tier: 'Kinh điển nền tảng', highlights: '162 thiên (81 Tố Vấn + 81 Linh Khu). Đặt toàn bộ nền móng Âm Dương, Ngũ Hành, Tạng Tượng, Kinh Lạc, Dưỡng sinh và Châm cứu học.', studyTip: 'Đọc trước: Tố Vấn thiên Thượng Cổ Thiên Chân Luận, Tứ Khí Điều Thần Đại Luận, Âm Dương Ứng Tượng Đại Luận.' },
+  { id: 'b2', title: 'Hoàng Đế Bát Thập Nhất Nạn Kinh (Nạn Kinh)', author: 'Tương truyền Biển Thước', era: 'Đời Hán', track: 'yhct', tier: 'Kinh điển nền tảng', highlights: '81 vấn đáp giải thích chỗ khó của Nội Kinh; khai sáng độc thủ thốn khẩu mạch chẩn, Mệnh môn, Nguyên khí, Bát hội huyệt.', studyTip: 'Đối chiếu khi học Mạch chẩn và Huyệt đặc hiệu (Ngũ du, Bát hội).' },
+  { id: 'b3', title: 'Thương Hàn Luận', author: 'Trương Trọng Cảnh', era: 'Cuối Đông Hán (~205 SCN)', track: 'yhct', tier: 'Kinh điển nền tảng', highlights: '398 điều, ~112–113 phương thuốc; lập chuẩn biện chứng Lục kinh và mẫu mực "Lý – Pháp – Phương – Dược".', studyTip: 'Nắm vững Quế chi thang, Ma hoàng thang, Tiểu sài hồ thang, Bạch hổ thang, Tứ nghịch thang.' },
+  { id: 'b4', title: 'Kim Quỹ Yếu Lược', author: 'Trương Trọng Cảnh', era: 'Cuối Đông Hán', track: 'yhct', tier: 'Kinh điển nền tảng', highlights: '25 thiên, ~205 phương trị tạp bệnh nội khoa & phụ khoa theo khung Tạng phủ – Kinh lạc.', studyTip: 'Đọc kỹ chương Hư lao, Thủy khí, Đàm ẩm và Phụ nhân.' },
+  { id: 'b5', title: 'Thần Nông Bản Thảo Kinh & Bản Thảo Cương Mục', author: 'Khuyết danh (Hán) & Lý Thời Trân (Minh, 1578)', era: 'Hán – Minh', track: 'yhct', tier: 'Dược – Phương', highlights: 'Thần Nông (365 vị thượng/trung/hạ phẩm); Bản Thảo Cương Mục (1.892 vị) bách khoa toàn thư dược liệu cổ.', studyTip: 'Tra cứu Tứ khí, Ngũ vị, Thất tình hòa hợp và an toàn phối ngũ.' },
+  { id: 'b6', title: 'Nam Dược Thần Hiệu & Hồng Nghĩa Giác Tư Y Thư', author: 'Thiền sư Tuệ Tĩnh (Nguyễn Bá Tĩnh)', era: 'Thế kỷ XIV (Việt Nam)', track: 'yhct', tier: 'Nam dược Việt Nam', highlights: '499 vị thuốc Nam, > 3.800 phương chữa 184 chứng theo tinh thần bất hủ: "Nam dược trị Nam nhân".', studyTip: 'Tìm hiểu cách Việt hóa lý luận Đông y vào khí hậu nhiệt đới ẩm Việt Nam.' },
+  { id: 'b7', title: 'Hải Thượng Y Tông Tâm Lĩnh', author: 'Hải Thượng Lãn Ông Lê Hữu Trác (1720–1791)', era: 'Thế kỷ XVIII (Việt Nam)', track: 'yhct', tier: 'Nam dược Việt Nam', highlights: '28 tập, 66 quyển đồ sộ: Y huấn cách ngôn (y đức), Lĩnh Nam bản thảo, Y hải cầu nguyên, Huyền tẫn phát vi, Y dương án & Y âm án, Vệ sinh yếu quyết.', studyTip: 'Bắt đầu với Y huấn cách ngôn (rèn y đức!) và Y dương/âm án để học tư duy tự phản tỉnh lâm sàng.' },
+  { id: 'b8', title: 'Những cây thuốc và vị thuốc Việt Nam', author: 'GS.TS. Đỗ Tất Lợi', era: 'Hiện đại (Việt Nam)', track: 'integrative', tier: 'Nam dược Việt Nam', highlights: 'Tác phẩm cầu nối vĩ đại giữa thực vật học/dược học hiện đại và kinh nghiệm dùng thuốc Nam của Việt Nam.', studyTip: 'Dùng để đối chiếu tên khoa học Latin, thành phần hóa học và tác dụng dược lý thực nghiệm.' },
+  { id: 'b9', title: 'Ôn Bệnh Điều Biện & Y Lâm Cải Thác', author: 'Ngô Cúc Thông (1798) & Vương Thanh Nhậm (1830)', era: 'Đời Thanh', track: 'yhct', tier: 'Dược – Phương', highlights: 'Ôn bệnh điều biện dựng biện chứng Tam tiêu & Ngân kiều tán; Y lâm cải thác phát triển mạnh phép hoạt huyết hóa ứ (Huyết phủ trục ứ thang, Bổ dương hoàn ngũ thang).', studyTip: 'Hữu ích khi học bệnh sốt truyền nhiễm cấp & bệnh lý tim mạch/đột quỵ.' },
+  { id: 'b10', title: 'Y Học Tâm Ngộ & Châm Cứu Đại Thành', author: 'Trình Quốc Bành (1732) & Dương Kế Châu (1601)', era: 'Minh – Thanh', track: 'yhct', tier: 'Châm cứu', highlights: 'Y Học Tâm Ngộ hệ thống hóa "Bát pháp"; Châm Cứu Đại Thành tổng hợp kinh lạc, huyệt đạo và ca quyết châm cứu.', studyTip: 'Nhập môn cực tốt cho người mới hệ thống hóa phép trị và châm cứu.' },
+  { id: 'b11', title: 'Giáo trình YHCT & Quy trình kỹ thuật (ĐH Y Hà Nội · HV YDCT VN · ĐH YD TP.HCM · Bộ Y tế)', author: 'Bộ Y tế / PGS.TS. Vũ Nam, PGS.TS. Trần Thái Hà, v.v.', era: 'Cập nhật hiện đại', track: 'yhct', tier: 'Giáo trình ĐH & Bộ Y tế', highlights: 'Chuẩn đào tạo bác sĩ YHCT chính quy tại Việt Nam và 94+ quy trình kỹ thuật YHCT của Bộ Y tế.', studyTip: 'Khung pháp lý & chuẩn thi cử, thực hành lâm sàng tại Việt Nam.' },
+  { id: 'b12', title: 'Harrison’s Principles of Internal Medicine', author: 'Loscalzo, Fauci, Kasper, Hauser, Longo, Jameson', era: 'Ấn bản 21+ (Quốc tế)', track: 'yhhd', tier: 'Quốc tế kinh điển', highlights: '"Kinh thánh" Nội khoa thế giới: sinh lý bệnh, tiếp cận triệu chứng và điều trị chuẩn thực chứng toàn diện.', studyTip: 'Đọc phần tiếp cận triệu chứng (Approach to the Patient) trước khi học từng bệnh.' },
+  { id: 'b13', title: 'Guyton and Hall Textbook of Medical Physiology', author: 'John E. Hall (có bản dịch tiếng Việt chuẩn)', era: 'Ấn bản 14–15e', track: 'yhhd', tier: 'Quốc tế kinh điển', highlights: 'Sách Sinh lý học dễ hiểu và sâu sắc nhất cho sinh viên y khoa — giải thích cặn kẽ cơ chế tim mạch, hô hấp, thận, nội tiết, thần kinh.', studyTip: 'Luôn nắm vững sinh lý bình thường trước khi bước vào bệnh học và dược lý!' },
+  { id: 'b14', title: 'Atlas Giải Phẫu Người (Netter) & Bates’ Guide to Physical Examination', author: 'Frank H. Netter · Lynn S. Bickley', era: 'Quốc tế kinh điển', track: 'yhhd', tier: 'Quốc tế kinh điển', highlights: 'Netter chuẩn hóa hình ảnh giải phẫu lâm sàng (cũng cực hữu ích để định vị huyệt đạo an toàn!); Bates chuẩn hóa kỹ năng hỏi bệnh & khám thực thể.', studyTip: 'Đối chiếu giải phẫu Netter tại các huyệt nguy hiểm như Kiên tỉnh (GB21), Phế du (BL13), Phong trì (GB20)!' },
+  { id: 'b15', title: 'Robbins & Cotran Pathologic Basis of Disease · Goodman & Gilman’s Pharmacology', author: 'Kumar, Abbas, Aster · Brunton', era: 'Quốc tế kinh điển', track: 'yhhd', tier: 'Quốc tế kinh điển', highlights: 'Cặp sách trụ cột về cơ chế Giải phẫu bệnh – Bệnh sinh và Dược lý học cơ chế phân tử.', studyTip: 'Tham chiếu khi muốn hiểu gốc rễ viêm, xơ vữa, ung thư và tương tác CYP450.' },
+  { id: 'b16', title: 'Hệ thống Phác đồ & Thông tư Bộ Y tế VN (QĐ 5481/QĐ-BYT, TT 51/2017/TT-BYT, VSH/VNHA 2024)', author: 'Bộ Y tế Việt Nam · Hội Tim mạch học VN · KDIGO · GINA · GOLD · ADA', era: '2017–2026', track: 'yhhd', tier: 'Giáo trình ĐH & Bộ Y tế', highlights: 'Hướng dẫn thực hành lâm sàng bắt buộc tại Việt Nam: ĐTĐ típ 2, phản vệ, tăng huyết áp, Dengue, hen, COPD, bệnh thận mạn.', studyTip: 'Luôn cập nhật phiên bản mới nhất của hướng dẫn chẩn đoán và điều trị!' },
+];
